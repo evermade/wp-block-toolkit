@@ -50,6 +50,7 @@ const SortablePostSearchControl = ({
 	inputProps = {},
 	filterResults = null,
 	numOfInitialResults = 20,
+	minimumSearchLength = SEARCH_MINIMUM_LENGTH,
 	...rest
 }) => {
 	const [search, setSearch] = useState("");
@@ -62,7 +63,7 @@ const SortablePostSearchControl = ({
 		postType: type,
 		postStatus: status,
 		search: debouncedSearch,
-		minimumLength: SEARCH_MINIMUM_LENGTH,
+		minimumLength: minimumSearchLength,
 		perPage,
 	});
 

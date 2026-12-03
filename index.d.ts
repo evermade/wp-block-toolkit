@@ -71,6 +71,7 @@ export const SortablePostSearchControl: React.FC<{
   inputProps: object;
   filterResults: (results: any[]) => any[];
   numOfInitialResults: number;
+  minimumSearchLength?: number;
 }>;
 
 export const TaxonomyControl: React.FC<{
@@ -90,6 +91,7 @@ export const PostSearchControl: React.FC<{
   inputProps: object;
   filterResults: (results: any[]) => any[];
   numOfInitialResults: number;
+  minimumSearchLength?: number;
 }>;
 
 /**

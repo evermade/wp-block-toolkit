@@ -6,7 +6,7 @@ import { useDebounce } from "use-debounce";
 /**
  * WordPress dependecies
  */
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { Spinner, BaseControl, Button } from "@wordpress/components";
 import { useState, RawHTML } from "@wordpress/element";
 import { closeSmall } from "@wordpress/icons";
@@ -33,6 +33,7 @@ const PostSearchControl = ({
 	inputProps = {},
 	filterResults = null,
 	numOfInitialResults = 20,
+	minimumSearchLength = SEARCH_MINIMUM_LENGTH,
 	...rest
 }) => {
 	const [isExpanded, setIsExpanded] = useState(false);
@@ -47,7 +48,7 @@ const PostSearchControl = ({
 		postType: type,
 		postStatus: status,
 		search: debouncedSearch,
-		minimumLength: SEARCH_MINIMUM_LENGTH,
+		minimumLength: minimumSearchLength,
 		perPage,
 	});
 
@@ -95,6 +96,7 @@ const PostSearchControl = ({
 						<Options
 							options={filteredPosts}
 							search={debouncedSearch}
+							minimumSearchLength={minimumSearchLength}
 							renderOption={(post) => (
 								<button
 									key={post.id}
@@ -134,11 +136,11 @@ const PostSearchControl = ({
 	);
 };
 
-const Options = ({ options, search, renderOption }) => {
+const Options = ({ options, search, minimumSearchLength, renderOption }) => {
 	const isLoading = options === null;
 	const hasOptions = options && options.length > 0;
 	const hasSearch = search.length > 0;
-	const hasMinimumSearchLength = search.length >= SEARCH_MINIMUM_LENGTH;
+	const hasMinimumSearchLength = search.length >= minimumSearchLength;
 
 	if (!hasSearch) {
 		return null;
@@ -156,9 +158,13 @@ const Options = ({ options, search, renderOption }) => {
 		if (!hasMinimumSearchLength) {
 			return (
 				<p>
-					{__(
-						`Your search needs to be at least ${SEARCH_MINIMUM_LENGTH} characters long.`,
-						"wp-block-toolkit",
+					{sprintf(
+						/* translators: %d: minimum number of characters required for a search. */
+						__(
+							"Your search needs to be at least %d characters long.",
+							"wp-block-toolkit",
+						),
+						minimumSearchLength,
 					)}
 				</p>
 			);

@@ -106,6 +106,8 @@ For selecting a single post from a large pool of posts. More performant than `Po
 
 As a further performance optimization, by default shows only 20 results and a "View more results" button. You can configure the number of initial results with the `numOfInitialResults` prop, or disable the optimization completely by setting it to `-1`.
 
+Searching starts once the input is at least 3 characters long. You can change this with the `minimumSearchLength` prop.
+
 ![PostSearchControl example](assets/PostSearchControl-screenshot-01.png)
 
 ```javascript
@@ -120,6 +122,7 @@ As a further performance optimization, by default shows only 20 results and a "V
     })
   }
   numOfInitialResults={20}
+  minimumSearchLength={3}
   filterResults={(results) => {
     // You can modify the search results before returning them.
     return results;
@@ -164,6 +167,8 @@ Select and sort multiple posts, with search filtering. Takes an array of post ob
 
 Select and sort multiple posts, by searching from a large pool of posts. Takes an array of post ids as value and returns the same on change.
 
+Like `PostSearchControl`, it accepts `numOfInitialResults` and `minimumSearchLength` props.
+
 ![SortablePostsControl example](assets/SortablePostsControl-screenshot-01.png)
 
 ```javascript
@@ -178,6 +183,7 @@ Select and sort multiple posts, by searching from a large pool of posts. Takes a
     })
   }
   numOfInitialResults={20}
+  minimumSearchLength={3}
   filterResults={(results) => {
     // You can modify the search results before returning them.
     return results;
